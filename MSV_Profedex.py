@@ -6,6 +6,7 @@ import re
 import unicodedata
 import numpy as np
 from collections import Counter
+from collections import defaultdict
 from sklearn.feature_extraction.text import TfidfVectorizer, CountVectorizer
 from sklearn.svm import LinearSVC
 from sklearn.model_selection import GridSearchCV, KFold, train_test_split
@@ -35,13 +36,17 @@ def normalizar_comentario(comentario):
 
 
 #2.1 Definición de grupos de comentarios por categoría
+unificados = defaultdict(set)
+for texto, etiquetas in datos.comentarios_etiquetados:
+    unificados[texto.strip()].update(etiquetas)
+
 grupos = {
   "Dominio de la materia":datos.comentarios_dominio_de_la_materia,
   "Evaluación y actividades":datos.comentarios_evaluacion_actividades,
   "Explicación y claridad":datos.comentarios_explicacion_claridad,
   "Organización y cumplimiento":datos.comentarios_organizacion_cumplimiento,
   "Trato y atención al estudiante":datos.comentarios_trato_atencion_al_estudiante,
-  "Groserías":datos.comentarios_groserias,
+  "Comentarios groseros":datos.comentarios_groserias,
 }
 
 #2.2 Construcción del dataset de comentarios y categorías
@@ -73,14 +78,14 @@ def construir_dataset(lista_etiquetada):
     print()
     return textos, categorias
 
-pares=[(comentario, [categoria]) for categoria, comentarios in grupos.items() for comentario in comentarios]
-comentarios, categorias = construir_dataset(pares)
+
+comentarios, categorias = construir_dataset(datos.comentarios_etiquetados)
 mlb = MultiLabelBinarizer()
 Y = mlb.fit_transform(categorias)
 clases=list(mlb.classes_)
 
 # 2.3 División de datos en entrenamiento y prueba
-idx_groserias = clases.index("Groserías")
+idx_groserias = clases.index("Comentarios groseros")
 X_train, X_test, y_train, y_test = train_test_split(
     comentarios, Y, test_size=0.2, random_state=42, stratify=Y[:, idx_groserias]
 )
@@ -160,6 +165,5 @@ datos_pesos = {
 with open("pesos_palabras.json", "w", encoding="utf-8") as f:
     json.dump(datos_pesos, f, ensure_ascii=False, indent=2)
 
-print("Orden de clases:", clases)
 print("Forma de coef_ (palabras x clases):", pesos_palabras.shape)
 print("Sesgos por clase:", sesgos)
