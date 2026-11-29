@@ -1,0 +1,98 @@
+import json
+import math
+from pathlib import Path
+import re
+import unicodedata
+
+BASE_DIR = Path(__file__).resolve().parent
+RUTA_MODELO = BASE_DIR / "pesos_palabras.json"
+
+
+def normalizar_texto(texto: str) -> str:
+    texto = texto.lower()
+    texto_descompuesto = unicodedata.normalize("NFD", texto)
+    texto_noacentos = "".join(
+        c for c in texto_descompuesto if unicodedata.category(c) != "Mn"
+    )
+    return re.sub(r"[^a-zA-Z0-9\s]", "", texto_noacentos)
+
+
+def cargar_modelo(ruta: Path) -> dict:
+    if not ruta.exists():
+        raise FileNotFoundError(
+            f"No se encontró '{ruta.name}'. Ejecuta primero MSV_Profedex_4.py para generarlo."
+        )
+    with open(ruta, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def clasificar_comentario(comentario: str, modelo: dict) -> tuple[list[str], list[tuple[str, float]]]:
+    texto_norm = normalizar_texto(comentario)
+    palabras_vacias = set(modelo["Palabras_vacias"])
+    tokens = [p for p in texto_norm.split() if p not in palabras_vacias]
+
+    # Generar unigramas y/o bigramas según Rango_ngramas guardado en el JSON
+    ngram_min, ngram_max = modelo["Rango_ngramas"]
+    features = set()
+    for n in range(ngram_min, ngram_max + 1):
+        for i in range(len(tokens) - n + 1):
+            features.add(" ".join(tokens[i : i + n]))
+
+    pesos = modelo["Pesos"]
+    coincidencias = [f for f in features if f in pesos]
+    puntajes = list(modelo["Sesgos"])
+
+    # Aplicar normalización L2 idéntica a TfidfVectorizer(norm="l2", binary=True, use_idf=False)
+    k = len(coincidencias)
+    if k > 0:
+        norma_l2 = math.sqrt(k)
+        for feat in coincidencias:
+            pesos_feat = pesos[feat]
+            for i in range(len(puntajes)):
+                puntajes[i] += pesos_feat[i] / norma_l2
+
+    categorias = modelo["Categorias"]
+    asignadas = [cat for cat, pts in zip(categorias, puntajes) if pts > 0]
+    resultados_ordenados = sorted(
+        zip(categorias, puntajes), key=lambda x: x[1], reverse=True
+    )
+    return asignadas, resultados_ordenados
+
+
+def main():
+    modelo = cargar_modelo(RUTA_MODELO)
+    print("=== Clasificador interactivo ProfeDex ===")
+    print("Escribe un comentario y presiona Enter (escribe 'salir' para terminar).\n")
+
+    while True:
+        try:
+            comentario = input("Comentario > ").strip()
+        except (KeyboardInterrupt, EOFError):
+            print("\nSaliendo...")
+            break
+
+        if not comentario:
+            continue
+        if comentario.lower() in {"salir", "exit", "q"}:
+            print("Saliendo...")
+            break
+
+        asignadas, detalle = clasificar_comentario(comentario, modelo)
+
+        if "Comentarios groseros" in asignadas:
+            print("  [!] Alerta de moderación: detectado como comentario grosero.")
+
+        if asignadas:
+            print(f"  Categorías asignadas: {', '.join(asignadas)}")
+        else:
+            print("  Categorías asignadas: Ninguna (comentario neutro o general)")
+
+        print("  Puntajes por categoría:")
+        for cat, pts in detalle:
+            marca = "*" if pts > 0 else " "
+            print(f"   {marca} {cat:<32}: {pts:+.4f}")
+        print()
+
+
+if __name__ == "__main__":
+    main()

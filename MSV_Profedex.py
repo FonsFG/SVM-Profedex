@@ -122,7 +122,7 @@ for clase, submatriz in zip(clases, matriz):
     print(f"{clase:<32} | TN:{tn:>3}  FP:{fp:>3}  FN:{fn:>3}  TP:{tp:>3}")
 
 #3.2 Predicción de categoría para un nuevo comentario
-nuevo_comentario = "El profesor explica los conceptos de manera clara y responde a todas las preguntas de los estudiantes."
+nuevo_comentario = "El profe tiene una forma de evaluar increible"
 
 categoria_predicha = mlb.inverse_transform(mejor_modelo.predict([nuevo_comentario]))[0]
 puntajes = mejor_modelo.decision_function([nuevo_comentario])[0]
