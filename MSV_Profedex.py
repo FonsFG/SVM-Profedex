@@ -9,7 +9,7 @@ from collections import Counter
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.svm import LinearSVC
 from sklearn.model_selection import GridSearchCV, KFold, train_test_split
-from sklearn.metrics import classification_report, accuracy_score, multilabel_confusion_matrix
+from sklearn.metrics import classification_report, accuracy_score, multilabel_confusion_matrix, f1_score
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import MultiLabelBinarizer
 from sklearn.multiclass import OneVsRestClassifier
@@ -106,8 +106,12 @@ def asignar_categorias(modelo, textos):
     return asignadas
 predicciones_test=mejor_modelo.predict(X_test)
 
+f1_mac = f1_score(y_test, predicciones_test, average="macro", zero_division=0)
+f1_mic = f1_score(y_test, predicciones_test, average="micro", zero_division=0)
+
 print(f"Exactitud por etiqueta: {(y_test == predicciones_test).mean():.2%}\n")
 print(f"Exactitud general: {accuracy_score(y_test, predicciones_test):.2%}\n")
+print(f"F1 macro en prueba: {f1_mac:.4f} | F1 micro en prueba: {f1_mic:.4f}\n")
 print(classification_report(y_test, predicciones_test, zero_division=0, target_names=clases))
 
 clases=list(mlb.classes_)
