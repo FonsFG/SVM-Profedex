@@ -13,6 +13,8 @@ from sklearn.pipeline import Pipeline
 
 import json
 
+#Maximo de categorias por comentario
+MAX_CATEGORIAS = 2
 
 # 1. Cargar palabras vacías y normalizarlas
 def normalizar_palabras_vacias(palabras_vacias):
@@ -33,8 +35,7 @@ def normalizar_comentario(comentario):
   comentario_descompuesto = unicodedata.normalize("NFD",comentario)
   # unicodedata.normalize descompone el texto con unicode NFD
   comentario_noacentos = "".join(
-    c
-    for c in comentario_descompuesto
+    c for c in comentario_descompuesto
     if unicodedata.category(c) != "Mn"
   )
 
@@ -55,6 +56,7 @@ grupos = {
   "Explicación y claridad":datos.comentarios_explicacion_claridad,
   "Organización y cumplimiento":datos.comentarios_organizacion_cumplimiento,
   "Trato y atención al estudiante":datos.comentarios_trato_atencion_al_estudiante,
+  "Groserías":datos.comentarios_groserias,
 }
 
 #2.2 Construcción del dataset de comentarios y categorías
