@@ -20,7 +20,7 @@ def normalizar_texto(texto: str) -> str:
 def cargar_modelo(ruta: Path) -> dict:
     if not ruta.exists():
         raise FileNotFoundError(
-            f"No se encontró '{ruta.name}'. Ejecuta primero MSV_Profedex_4.py para generarlo."
+            f"No se encontró '{ruta.name}'. Ejecuta primero MSV_Profedex.py para generarlo."
         )
     with open(ruta, "r", encoding="utf-8") as f:
         return json.load(f)
