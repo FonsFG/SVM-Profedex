@@ -6,11 +6,10 @@ import re
 import unicodedata
 import numpy as np
 from collections import Counter
-from collections import defaultdict
-from sklearn.feature_extraction.text import TfidfVectorizer, CountVectorizer
+from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.svm import LinearSVC
 from sklearn.model_selection import GridSearchCV, KFold, train_test_split
-from sklearn.metrics import classification_report, accuracy_score, multilabel_confusion_matrix, f1_score
+from sklearn.metrics import classification_report, accuracy_score, multilabel_confusion_matrix
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import MultiLabelBinarizer
 from sklearn.multiclass import OneVsRestClassifier
@@ -99,6 +98,12 @@ print(f"F1 macro (validación cruzada): {busqueda.best_score_:.4f}\n")
 
 #3.1 Evaluación del modelo en el conjunto de prueba
 mejor_modelo = busqueda.best_estimator_
+def asignar_categorias(modelo, textos):
+    puntajes = modelo.decision_function(textos)
+    asignadas = (puntajes > 0).astype(int)
+    vacias = asignadas.sum(axis=1) == 0
+    asignadas[vacias, puntajes[vacias].argmax(axis=1)] = 1
+    return asignadas
 predicciones_test=mejor_modelo.predict(X_test)
 
 print(f"Exactitud por etiqueta: {(y_test == predicciones_test).mean():.2%}\n")
@@ -134,17 +139,17 @@ vocabulario = vectorizador.get_feature_names_out()
 pesos_palabras = np.vstack([est.coef_[0] for est in svm.estimators_]).T
 sesgos = [round(float(est.intercept_[0]), 6) for est in svm.estimators_]
 
-libro_pesos ={}
-for palabra, peso in zip(vocabulario, pesos_palabras):
-    lista_p = [round(float(p), 6) for p in peso]
-    if any(p != 0 for p in lista_p):
-        libro_pesos[palabra] = lista_p
+libro_pesos = {palabra: [round(float(p), 6) for p in peso]
+               for palabra, peso in zip(vocabulario, pesos_palabras)}
+
 
 datos_pesos = {
    "Categorias": clases,
    "Sesgos": sesgos,
    "Rango_ngramas":list(vectorizador.ngram_range),
    "Palabras_vacias": sorted(PALABRAS_VACIAS),
+   "Norma":"12",
+   "Umbral":0.0,
    "Pesos": libro_pesos
 }
 with open("pesos_palabras.json", "w", encoding="utf-8") as f:
