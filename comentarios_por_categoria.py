@@ -1,8 +1,4 @@
-# Comentarios de "PROFEDEX IA - Escenarios sintéticos con lenguaje 2026"
-# MULTICATEGORÍA: un comentario aparece en TODAS las categorías de las que habla
-# (la que eligió el estudiante en el formulario + las que se detectaron en el texto).
-
-#1. Dominio de la materia (76 comentarios)
+#1. Dominio de la materia
 comentarios_dominio_de_la_materia = [
 
     "En pocas palabras, Los proyectos se dividen en entregas parciales con objetivos verificables. Esto facilita recibir comentarios, corregir fallas y documentar el proceso antes de la entrega final. El material está padre porque aterriza la teoría en problemas que sí podrían salir en una práctica o un proyecto. La práctica compara resultados de modelos teóricos y simulaciones.",
@@ -81,9 +77,29 @@ comentarios_dominio_de_la_materia = [
     "Si lo explico en corto: Se presentan procedimientos sin explicar sus fundamentos ni sus restricciones. Al resolver casos diferentes a los mostrados en clase, no queda claro cómo adaptar el método. El ejercicio está perro, pero no por retador sino porque faltan instrucciones y ejemplos para arrancar. La práctica utiliza datos espaciales y revisión de errores de medición.",
     "Desde mi punto de vista, Se presentan procedimientos sin explicar sus fundamentos ni sus restricciones. Al resolver casos diferentes a los mostrados en clase, no queda claro cómo adaptar el método. Los ejercicios incluyen análisis de señales de reloj y tiempos de propagación. Es el tipo de detalle que cambia cómo se vive una materia.",
     "La dinámica se siente bien rifada: hay tiempo para intentar el problema, equivocarse y entender qué pasó. La práctica se centra en depurar operaciones de inserción, eliminación y recorrido. Estaría padre que se mantuviera esa dinámica durante todo el semestre.",
+    "El profe le sabe un chorro a su materia.",
+    "Se nota que tiene mucha experiencia trabajando en esto.",
+    "Domina bien los temas, responde cualquier duda al momento.",
+    "A veces parece que ni él mismo le entiende a sus diapositivas.",
+    "Sabe mucho de teoría pero le falta práctica.",
+    "Es una pistola para resolver problemas en el pizarrón.",
+    "Cuando le preguntas algo fuera del libro se queda trabado.",
+    "Tiene muy buen nivel, se nota que está actualizado.",
+    "A cada rato se equivoca en los cálculos y nosotros lo corregimos.",
+    "Sabe muchísimo, aunque a veces se va muy profundo.",
+    "Te da ejemplos de la vida real que no vienen en los apuntes.",
+    "Siento que le falta dominar más el software que usamos.",
+    "Le sabe bastante a lo que enseña.",
+    "Nomás viene a leer lo que dice el PDF, no aporta nada.",
+    "Conoce súper bien el temario de pies a cabeza.",
+    "Se nota que improvisa la clase porque se confunde solo.",
+    "Tiene mucha experiencia en la industria y eso ayuda un buen.",
+    "En los temas difíciles como que ya no supo ni qué hacer.",
+    "Es de los profes que más saben de esta área en la facultad.",
+    "Le falta actualizarse un poco, enseña cosas muy viejas.",
 ]
 
-#2. Explicación y claridad (121 comentarios)
+#2. Explicación y claridad
 comentarios_explicacion_claridad = [
 
     "El desarrollo de los temas sigue una secuencia que va de los conceptos básicos a los problemas más complejos. Los ejemplos se resuelven paso a paso y se explica por qué se elige cada procedimiento, lo que facilita repasar después de clase. El contexto técnico incluye listas enlazadas, pilas, colas y manejo de apuntadores.",
@@ -207,9 +223,29 @@ comentarios_explicacion_claridad = [
     "La neta, Hay actividades que están perras y sí enseñan, pero otras se sienten largas para lo que realmente aportan. La presentación de los temas es ordenada, aunque el ritmo no siempre permite resolver dudas durante la sesión. Una breve recapitulación al final ayudaría a consolidar los conceptos. Estaría padre que se mantuviera esa dinámica durante todo el semestre.",
     "Pues mira, La presentación de los temas es ordenada, aunque el ritmo no siempre permite resolver dudas durante la sesión. Una breve recapitulación al final ayudaría a consolidar los conceptos. El contexto técnico incluye listas enlazadas, pilas, colas y manejo de apuntadores. Hay actividades que están perras y sí enseñan, pero otras se sienten largas para lo que realmente aportan.",
     "En general, En este caso, la organización jala, pero se agradecería que las rúbricas se compartieran desde el inicio. Las explicaciones son suficientes para seguir las sesiones, aunque en ocasiones se omiten operaciones intermedias. Es necesario consultar materiales adicionales para reconstruir ciertos procedimientos. Con ejemplos de distintos niveles, la experiencia sería más completa.",
+    "Explica súper claro, le entiendes a la primera.",
+    "Va demasiado rápido y se brinca muchos pasos.",
+    "Explica con peras y manzanas, muy buen profe.",
+    "La neta no se le entiende nada cuando explica.",
+    "Se revuelve solo en el pizarrón y confunde a todo el grupo.",
+    "Da muy buenos ejemplos para entender los temas difíciles.",
+    "Solo lee las diapositivas y no explica nada.",
+    "Tiene mucha facilidad para explicar cosas complicadas.",
+    "Habla muy bajito y bien rápido, no se alcanza a agarrar la onda.",
+    "Sus clases son bien claras y fáciles de seguir.",
+    "Explica todo a medias y luego tienes que buscar videos en YouTube.",
+    "Hace dibujos y esquemas que ayudan un buen a entender.",
+    "Se enreda mucho al hablar y deja los ejercicios sin terminar.",
+    "Explica paso por paso sin saltarse nada.",
+    "Pone ejemplos bien fáciles en clase y en el examen vienen bien difíciles.",
+    "Me gusta cómo da la clase porque sí se le entiende.",
+    "No sabe transmitir lo que sabe, te deja con más dudas.",
+    "Siempre repasa lo de la clase pasada antes de seguir y eso sirve mucho.",
+    "Cuesta trabajo tomar apuntes porque no lleva un orden al explicar.",
+    "Explica súper bien, hasta los temas pesados se hacen fáciles.",
 ]
 
-#3. Organización y cumplimiento (129 comentarios)
+#3. Organización y cumplimiento
 comentarios_organizacion_cumplimiento = [
 
     "En mi opinión, El tiempo de las sesiones se reparte entre explicación, ejercicios y resolución de dudas. La planeación permite cubrir los contenidos sin sacrificar las actividades prácticas. El contexto técnico incluye diagramas esfuerzo-deformación y propiedades mecánicas. La dinámica se siente bien rifada: hay tiempo para intentar el problema, equivocarse y entender qué pasó.",
@@ -341,9 +377,29 @@ comentarios_organizacion_cumplimiento = [
     "La dinámica se siente bien rifada: hay tiempo para intentar el problema, equivocarse y entender qué pasó. La práctica se centra en depurar operaciones de inserción, eliminación y recorrido. Estaría padre que se mantuviera esa dinámica durante todo el semestre.",
     "Algo que resaltaría es esto: El calendario de temas, prácticas y evaluaciones se presenta desde el inicio. Las actividades mantienen una secuencia lógica y los materiales están disponibles antes de cada sesión. Los ejercicios comparan procesos según costo, precisión y volumen de producción. Se nota que el planteamiento está bien armado; la actividad está perra, pero en el buen sentido: reta sin dejarte a ciegas.",
     "En general, En este caso, la organización jala, pero se agradecería que las rúbricas se compartieran desde el inicio. Las explicaciones son suficientes para seguir las sesiones, aunque en ocasiones se omiten operaciones intermedias. Es necesario consultar materiales adicionales para reconstruir ciertos procedimientos. Con ejemplos de distintos niveles, la experiencia sería más completa.",
+    "Siempre llega puntual y aprovecha toda la hora.",
+    "Cambia las fechas de entrega un día antes.",
+    "Desde el inicio nos dio el calendario y lo cumplió.",
+    "Tarda siglos en subir las calificaciones.",
+    "Tiene todo bien ordenado en la plataforma.",
+    "Falta un chorro y luego quiere ver todo a las prisas.",
+    "Entrega las calificaciones bien rápido.",
+    "Es un relajo con las tareas, nunca avisa con tiempo.",
+    "Cumple con todo el temario sin andar corriendo al final.",
+    "Siempre llega tarde y todavía nos quiere dejar más tiempo.",
+    "Sube las presentaciones y tareas con buena anticipación.",
+    "Se le juntan todas las entregas la última semana.",
+    "Muy cumplido con sus clases y asesorías.",
+    "Tiene un desorden en Classroom, no se entiende qué hay que subir.",
+    "Nos divide el proyecto en avances y así no se hace pesado.",
+    "Cancela clases de último minuto sin avisar.",
+    "Lleva muy buen ritmo durante todo el semestre.",
+    "Sube la guía un día antes del examen, ya ni da tiempo.",
+    "Siempre avisa con tiempo cuándo va a ser el examen.",
+    "Se pone a platicar de su vida y nos atrasamos con los temas.",
 ]
 
-#4. Trato y atención al estudiante (91 comentarios)
+#4. Trato y atención al estudiante
 comentarios_trato_atencion_al_estudiante = [
 
     "Siento que Se responden las dudas más frecuentes, pero algunas consultas individuales quedan pendientes. Sería útil establecer un canal y un plazo razonable para dar seguimiento. Los ejemplos consideran tolerancias, acabados y parámetros de operación. Con una práctica adicional se podría reforzar bastante.",
@@ -437,9 +493,29 @@ comentarios_trato_atencion_al_estudiante = [
     "O sea, La actividad se vuelve un relajo cuando las instrucciones cambian y cada quien entiende algo distinto. El espacio para resolver dudas es insuficiente y varias preguntas se dejan para después sin seguimiento. Esto dificulta corregir errores antes de entregar las actividades. Con una práctica adicional se podría reforzar bastante.",
     "Pues mira, Los recursos se organizan por unidad y cada práctica indica sus requisitos previos. Esa estructura facilita encontrar apuntes, instrucciones y ejemplos al preparar entregas. En el ejemplo, la asesoría es un pan de Dios: se resuelven dudas con paciencia y sin hacer sentir mal a nadie. El contexto técnico incluye normalización, claves y diagramas entidad-relación.",
     "La dinámica se siente bien rifada: hay tiempo para intentar el problema, equivocarse y entender qué pasó. La práctica se centra en depurar operaciones de inserción, eliminación y recorrido. Estaría padre que se mantuviera esa dinámica durante todo el semestre.",
+    "Es súper amable y siempre resuelve dudas con paciencia.",
+    "Se enoja cuando le preguntas algo que no entendiste.",
+    "Te hace sentir en confianza para participar sin pena.",
+    "Nunca contesta los correos ni los mensajes.",
+    "Es un pan de Dios, súper accesible con todos.",
+    "Tiene mucho favoritismo con los de adelante.",
+    "Siempre está dispuesto a dar asesorías fuera de clase.",
+    "Es muy prepotente y te habla feo si te equivocas.",
+    "Nos apoya bastante cuando ve que estamos saturados.",
+    "No tiene nada de paciencia con el grupo.",
+    "Trata a todos con mucho respeto.",
+    "Cuando le pides ayuda te dice que lo busques en internet.",
+    "Se preocupa de verdad por que aprendamos.",
+    "Hace comentarios sarcásticos que incomodan al salón.",
+    "Es muy buena onda y comprensivo si tienes algún problema.",
+    "Ignora las dudas y sigue avanzando con la clase.",
+    "Siempre te escucha y toma en cuenta nuestras opiniones.",
+    "Tiene un carácter muy pesado, da miedo preguntarle.",
+    "Te motiva mucho a echarle ganas a la carrera.",
+    "Es bien déspota cuando vas a revisión de examen.",
 ]
 
-#5. Evaluación y actividades (151 comentarios)
+#5. Evaluación y actividades
 comentarios_evaluacion_actividades = [
 
     "En pocas palabras, Los proyectos se dividen en entregas parciales con objetivos verificables. Esto facilita recibir comentarios, corregir fallas y documentar el proceso antes de la entrega final. El material está padre porque aterriza la teoría en problemas que sí podrían salir en una práctica o un proyecto. La práctica compara resultados de modelos teóricos y simulaciones.",
@@ -593,8 +669,29 @@ comentarios_evaluacion_actividades = [
     "Los exámenes incluyen problemas similares en dificultad a los practicados, pero exigen comprender los conceptos. Las soluciones comentadas permiten identificar errores de razonamiento. La práctica compara resultados de modelos teóricos y simulaciones.",
     "Algo que resaltaría es esto: El calendario de temas, prácticas y evaluaciones se presenta desde el inicio. Las actividades mantienen una secuencia lógica y los materiales están disponibles antes de cada sesión. Los ejercicios comparan procesos según costo, precisión y volumen de producción. Se nota que el planteamiento está bien armado; la actividad está perra, pero en el buen sentido: reta sin dejarte a ciegas.",
     "En general, En este caso, la organización jala, pero se agradecería que las rúbricas se compartieran desde el inicio. Las explicaciones son suficientes para seguir las sesiones, aunque en ocasiones se omiten operaciones intermedias. Es necesario consultar materiales adicionales para reconstruir ciertos procedimientos. Con ejemplos de distintos niveles, la experiencia sería más completa.",
+    "Los exámenes están pesados pero son súper justos; todo lo que pregunta tiene el mismo nivel de lo que vimos en clase y en las tareas.",
+    "No da nada de retroalimentación; nomás te aparece el número en el sistema y nunca sabes por qué te bajó puntos.",
+    "Las prácticas de laboratorio están bien padres porque te obligan a pensar y aplicar la teoría en lugar de solo copiar código.",
+    "Te enteras de qué iba a calificar en el proyecto hasta el día que ya lo entregaste, porque nunca sube rúbrica.",
+    "Me gusta que la calificación esté repartida entre tareas, prácticas y exámenes, así no te juegas todo el semestre en una sola prueba.",
+    "En el examen pone ejercicios bien capciosos o temas que ni siquiera alcanzamos a ver en clase.",
+    "Revisa con mucho detalle los reportes y te pone comentarios súper útiles para que en la siguiente entrega no cometas los mismos errores.",
+    "Las tareas están exageradamente largas para lo poco que valen en la calificación final.",
+    "Valora mucho el procedimiento y el análisis de resultados, no te tacha todo el problema si tuviste un error de dedo al final.",
+    "Es demasiado barco al calificar; con entregar cualquier cosa ya tienes diez y al final sientes que no te exigió lo suficiente.",
+    "Las guías de estudio que deja antes de cada parcial sirven muchísimo porque traen ejercicios muy parecidos a los del examen.",
+    "Los proyectos en equipo están muy bien planteados y sí te dejan un aprendizaje real que hasta puedes poner en tu portafolio.",
+    "El tiempo que da para resolver el examen es muy poco para lo largos que están los problemas.",
+    "Me parece muy bien que haga revisión de examen uno por uno para explicarte en qué fallaste y aclarar cualquier duda de calificación.",
+    "Pide reportes con un formato súper específico y te baja media calificación por detalles de forma aunque los cálculos estén bien.",
+    "Las actividades semanales ayudan bastante a mantenerte estudiando constante y no llegar en blanco al parcial.",
+    "Califica bien raro, a dos equipos con prácticamente lo mismo les pone calificaciones totalmente distintas.",
+    "Los cuestionarios rápidos al inicio de la clase están chidos porque te obligan a llegar habiendo leído el tema.",
+    "Deja demasiadas tareas repetitivas que no aportan mucho y solo te quitan tiempo para otras materias.",
+    "Las rúbricas son clarísimas desde el principio; si cumples con cada punto que pide, sabes exactamente qué calificación vas a sacar.",
 ]
 
+#6. Comentarios groseros
 comentarios_groserias = [
     "El profe es un pendejo, no sabe ni lo que enseña.",
     "Pinche maestro, nunca llega y luego nos reprueba a todos.",
@@ -697,16 +794,6 @@ comentarios_groserias = [
     "Se va a arrepentir de reprobarme, ya verá.",
     "Nos vemos afuera, profe, ahí sí platicamos.",
     "Vamos a quemarlo en redes con sus fotos para que nadie lo contrate.",
-    "No mames, qué buena clase, el profe se la rifa.",
-    "Está chingón cómo explica, todo se entiende.",
-    "Explica a toda madre, lo recomiendo un chingo.",
-    "Me vale madre que deje tarea, aprendes un chingo.",
-    "La clase está de poca madre, el profe es el goat.",
-    "Qué pedo con el examen, estuvo cañón pero justo.",
-    "Valió madre mi calificación, pero fue mi culpa, la profa es buena onda.",
-    "Me quedé cagado de risa con sus ejemplos, explica de la verga.",
-    "Chingonsísima la profa, la mejor de la facultad.",
-    "No manches, nunca había entendido Laplace hasta esta clase.",
 ]
 
 # Todos los comentarios con su lista de categorías (útil para clasificación multietiqueta)

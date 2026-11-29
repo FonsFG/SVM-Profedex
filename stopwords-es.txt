@@ -129,11 +129,8 @@ dio
 donde
 dos
 durante
-día
-días
 dónde
 e
-ejemplo
 el
 ella
 ellas
@@ -402,8 +399,6 @@ p
 pais
 para
 parece
-parte
-partir
 pasada
 pasado
 paìs
