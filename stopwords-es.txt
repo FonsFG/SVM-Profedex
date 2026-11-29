@@ -650,3 +650,90 @@ z
 últimas
 último
 últimos
+adios
+ah
+alumna
+alumnas
+alumno
+alumnos
+atentamente
+atte
+bai
+banda
+buen dia
+buenas noches
+buenas tardes
+buenos dias
+bye
+chao
+chau
+chavos
+chicas
+chicos
+clase
+clases
+compas
+cordialmente
+dias
+eh
+espero les sirva
+espero que les sirva
+facultad
+favor
+gente
+gracias
+grax
+grupo
+hello
+hey
+hi
+hola
+hola a todos
+hola que tal
+holi
+holis
+jaja
+jajaja
+jeje
+les cuento
+m
+maestra
+maestro
+maestros
+materia
+materias
+mil gracias
+muchas gracias
+muy buenas
+neta
+noches
+nos vemos
+oigan
+ok
+okay
+oki
+ola
+osea
+para que sepan
+por favor
+porfa
+porfavor
+pos
+profe
+profes
+profesor
+profesora
+profesores
+pss
+que tal
+raza
+salon
+saludo
+saludos
+saludos a todos
+semestre
+suerte
+tardes
+thx
+vemos
+xd
