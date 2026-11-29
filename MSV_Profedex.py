@@ -152,7 +152,7 @@ datos_pesos = {
    "Sesgos": sesgos,
    "Rango_ngramas":list(vectorizador.ngram_range),
    "Palabras_vacias": sorted(PALABRAS_VACIAS),
-   "Norma":"12",
+   "Norma":"l2",
    "Umbral":0.0,
    "Pesos": libro_pesos
 }
