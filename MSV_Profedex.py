@@ -34,22 +34,7 @@ PALABRAS_VACIAS = set(normalizar_texto(stopwords_es).split())
 def normalizar_comentario(comentario):
   return [palabra for palabra in normalizar_texto(comentario).split() if palabra not in PALABRAS_VACIAS]
 
-
-#2.1 Definición de grupos de comentarios por categoría
-unificados = defaultdict(set)
-for texto, etiquetas in datos.comentarios_etiquetados:
-    unificados[texto.strip()].update(etiquetas)
-
-grupos = {
-  "Dominio de la materia":datos.comentarios_dominio_de_la_materia,
-  "Evaluación y actividades":datos.comentarios_evaluacion_actividades,
-  "Explicación y claridad":datos.comentarios_explicacion_claridad,
-  "Organización y cumplimiento":datos.comentarios_organizacion_cumplimiento,
-  "Trato y atención al estudiante":datos.comentarios_trato_atencion_al_estudiante,
-  "Comentarios groseros":datos.comentarios_groserias,
-}
-
-#2.2 Construcción del dataset de comentarios y categorías
+#2.1 Construcción del dataset de comentarios y categorías
 def construir_dataset(lista_etiquetada):
     vistos = {}
     duplicados = 0
@@ -98,7 +83,7 @@ ensamble = Pipeline([
 
 parametros = {
   "vec__ngram_range": [(1, 1), (1, 2)],
-  "vec__min_df": [1],
+  "vec__min_df": [1,2,3],
   "svm__estimator__C": [0.01, 0.1, 1, 10],
 }
 
