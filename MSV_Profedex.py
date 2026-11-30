@@ -86,7 +86,6 @@ parametros = {
   "svm__estimator__C": [0.01, 0.1, 1, 10],
 }
 
-
 validacion = KFold(n_splits=5, shuffle=True, random_state=42)
 
 busqueda = GridSearchCV(ensamble, parametros, cv=validacion, scoring="f1_macro")
@@ -97,14 +96,15 @@ print("Validación cruzada: 5 folds, métrica f1_macro")
 print(f"F1 macro (validación cruzada): {busqueda.best_score_:.4f}\n")
 
 #3.1 Evaluación del modelo en el conjunto de prueba
-mejor_modelo = busqueda.best_estimator_
 def asignar_categorias(modelo, textos):
     puntajes = modelo.decision_function(textos)
     asignadas = (puntajes > 0).astype(int)
     vacias = asignadas.sum(axis=1) == 0
     asignadas[vacias, puntajes[vacias].argmax(axis=1)] = 1
     return asignadas
-predicciones_test=mejor_modelo.predict(X_test)
+
+mejor_modelo = busqueda.best_estimator_
+predicciones_test = asignar_categorias(mejor_modelo, X_test)
 
 f1_mac = f1_score(y_test, predicciones_test, average="macro", zero_division=0)
 f1_mic = f1_score(y_test, predicciones_test, average="micro", zero_division=0)
@@ -124,7 +124,7 @@ for clase, submatriz in zip(clases, matriz):
 #3.2 Predicción de categoría para un nuevo comentario
 nuevo_comentario = "El profe tiene una forma de evaluar increible"
 
-categoria_predicha = mlb.inverse_transform(mejor_modelo.predict([nuevo_comentario]))[0]
+categoria_predicha = mlb.inverse_transform(asignar_categorias(mejor_modelo, [nuevo_comentario]))[0]
 puntajes = mejor_modelo.decision_function([nuevo_comentario])[0]
 
 print(f"Comentario: '{nuevo_comentario}'")
