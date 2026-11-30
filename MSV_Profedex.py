@@ -16,7 +16,7 @@ from sklearn.multiclass import OneVsRestClassifier
 
 import json
 
-# 1. Cargar palabras vacías y normalizarlas
+# 1. Normalización de Texto y cargar palabras vacias
 def normalizar_texto(texto):
     texto = texto.lower()
     texto_descompuesto = unicodedata.normalize("NFD", texto)
@@ -29,11 +29,11 @@ with open("stopwords-es.txt", "r", encoding="utf-8") as f:
 
 PALABRAS_VACIAS = set(normalizar_texto(stopwords_es).split())
 
-# 2. Normalización de comentarios
 def normalizar_comentario(comentario):
   return [palabra for palabra in normalizar_texto(comentario).split() if palabra not in PALABRAS_VACIAS]
 
-#2.1 Construcción del dataset de comentarios y categorías
+
+# 2. Construcción del dataset de comentarios y categorías
 def construir_dataset(lista_etiquetada):
     vistos = {}
     duplicados = 0
@@ -68,7 +68,7 @@ mlb = MultiLabelBinarizer()
 Y = mlb.fit_transform(categorias)
 clases=list(mlb.classes_)
 
-# 2.3 División de datos en entrenamiento y prueba
+# 2.1 División de datos en entrenamiento y prueba
 idx_groserias = clases.index("Comentarios groseros")
 X_train, X_test, y_train, y_test = train_test_split(
     comentarios, Y, test_size=0.2, random_state=42, stratify=Y[:, idx_groserias]
