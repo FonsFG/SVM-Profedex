@@ -77,7 +77,7 @@ X_train, X_test, y_train, y_test = train_test_split(
 # 3. Vectorización de comentarios y entrenamiento del modelo SVM con validación cruzada
 ensamble = Pipeline([
    ("vec",TfidfVectorizer(preprocessor=normalizar_texto, stop_words=list(PALABRAS_VACIAS), norm="l2",ngram_range=(1,2),min_df=2,binary=True,token_pattern=r"\S+",use_idf=False)),
-   ("svm",OneVsRestClassifier(LinearSVC(class_weight="balanced",random_state=42))),
+   ("svm",OneVsRestClassifier(LinearSVC(class_weight="balanced",random_state=42,max_iter=5000))),
 ])
 
 parametros = {
